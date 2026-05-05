@@ -1,0 +1,88 @@
+# AegisGuard Configuration
+# 轻量级 AI 爬虫智能防护引擎 配置文件
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  upstream: "http://localhost:3000"
+
+protection:
+  enabled: true
+  js_challenge: true
+  honeypot: true
+  rate_limiting: true
+  ip_reputation: true
+  ua_filtering: true
+  behavior_analysis: true
+
+rate_limits:
+  requests_per_second: 10
+  requests_per_minute: 60
+  burst_size: 20
+  window_seconds: 60
+
+risk_scoring:
+  low_threshold: 0.3
+  medium_threshold: 0.6
+  high_threshold: 0.8
+  critical_threshold: 0.95
+  action:
+    safe: allow
+    low: log
+    medium: challenge
+    high: block
+    critical: block_and_ban
+
+whitelist:
+  paths:
+    - /robots.txt
+    - /favicon.ico
+    - /sitemap.xml
+    - /sitemap.xml.gz
+  user_agents: []
+  ip_addresses:
+    - 127.0.0.1
+    - ::1
+
+blacklist:
+  user_agents: []
+  ip_addresses: []
+
+js_challenge:
+  cookie_name: "aegis_verified"
+  cookie_expiry: 86400
+  difficulty: "medium"
+
+honeypot:
+  enabled: true
+  link_prefix: "/hidden/"
+  trap_paths:
+    - "/hidden/link"
+    - "/hidden/admin"
+    - "/secret/admin"
+    - "/trap/crawler"
+  ban_on_trigger: true
+  ban_duration: 86400
+
+dashboard:
+  enabled: true
+  port: 8081
+  auth_enabled: false
+  username: "admin"
+  password: "aegisguard"
+
+logging:
+  level: "INFO"
+  file: "aegisguard.log"
+  max_size_mb: 50
+  backup_count: 5
+  console: true
+  access_log: "access.log"
+
+ip_reputation:
+  enabled: true
+  decay_rate: 0.95
+  initial_score: 1.0
+  ban_threshold: 0.1
+  ban_duration: 3600
+  max_entries: 10000
